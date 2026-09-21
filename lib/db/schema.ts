@@ -10,6 +10,7 @@ import {
   json,
   index,
   uniqueIndex,
+  customType,
 } from "drizzle-orm/mysql-core";
 
 /**
@@ -263,13 +264,27 @@ export const demoSessions = mysqlTable(
   (t) => [index("demo_sessions_ip_idx").on(t.ip, t.createdAt)],
 );
 
-/** Uploaded files. Rows are the index; bytes live under UPLOAD_DIR. */
+/** LONGBLOB — drizzle's mysql-core has no binary column wider than 64 KB. */
+const longblob = customType<{ data: Buffer; driverData: Buffer }>({
+  dataType: () => "longblob",
+});
+
+/**
+ * Uploaded files, bytes included.
+ *
+ * The bytes used to live on disk under UPLOAD_DIR, inside the app folder.
+ * Hostinger replaces that folder on every deploy, so every logo and photo
+ * uploaded through the admin 404'd after the next one (found 2026-09-21: all
+ * six live images gone). The database is the one store a deploy never
+ * touches. `data` is nullable only for rows written before this change.
+ */
 export const media = mysqlTable("media", {
   id: id(),
   key: varchar("key", { length: 200 }).notNull(),
   filename: varchar("filename", { length: 240 }).notNull(),
   mimeType: varchar("mime_type", { length: 120 }).notNull(),
   bytes: int("bytes").notNull(),
+  data: longblob("data"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 

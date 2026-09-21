@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/auth/dal";
-import { getDb, schema } from "@/lib/db";
 import { put, MAX_BYTES } from "@/lib/storage";
 
 /** Upload endpoint for the admin. Admin-only — uploads are writes. */
@@ -19,19 +18,8 @@ export async function POST(req: Request) {
   }
 
   try {
+    // put() writes the bytes and the index row together (lib/storage).
     const stored = await put(file);
-    const db = getDb();
-    if (db) {
-      await db
-        .insert(schema.media)
-        .values({
-          key: stored.key,
-          filename: file.name.slice(0, 240),
-          mimeType: stored.mimeType,
-          bytes: stored.bytes,
-        })
-        .catch((e) => console.error("[media:index-failed]", e));
-    }
     return NextResponse.json({ url: stored.url });
   } catch (e) {
     return NextResponse.json(
