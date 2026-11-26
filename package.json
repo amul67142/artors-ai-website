@@ -16,7 +16,8 @@
     "seed:all": "npm run seed:glossary && npm run seed:insights && npm run seed:consulting && npm run seed:kb",
     "mail:test": "node --env-file-if-exists=.env.local scripts/test-mail.mjs",
     "seed:kb": "node --env-file-if-exists=.env.local scripts/seed-kb.mjs",
-    "icons": "node scripts/make-icons.mjs"
+    "icons": "node scripts/make-icons.mjs",
+    "seed:cases": "node --env-file-if-exists=.env.local scripts/seed-case-studies.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
