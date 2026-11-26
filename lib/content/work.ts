@@ -1,6 +1,7 @@
 /**
- * /work — the proof page. Artors has no client case studies yet; this
- * page publishes one demonstration end to end and says so plainly.
+ * /work — the proof page. Published client case studies come first (Admin →
+ * Case studies); under them, one demonstration shown end to end and labelled
+ * as a demonstration. The copy below is written for that order.
  * The recording file and the n8n screenshot are slots until supplied
  * (docs/PLAN.md §7); the transcript below is the scripted demo call.
  */
@@ -24,10 +25,10 @@ export const workAssets = {
 
 export const work = {
   label: "Work",
-  statement: "No logo wall yet. One system, shown end to end instead.",
+  statement: "Client results with the numbers left in. Then one system, shown end to end.",
   intro:
-    "Artors is new. Rather than ask you to trust a list of names, here is a demonstration run of one of our systems: the recording, the full transcript, and the workflow that produced it. Every client build is published the same way, with the client's permission.",
-  honesty: "Labelled as a demonstration, because that is what it is. Real client runs replace it here as they go live.",
+    "Each case study below is a real campaign with its real counts, including what the system did not do. Under them is a demonstration run of one system: the full transcript and the workflow that produced it.",
+  honesty: "Labelled as a demonstration, because that is what it is. The case studies above are the real client runs.",
 
   run: {
     title: "Clinic receptionist, one call",

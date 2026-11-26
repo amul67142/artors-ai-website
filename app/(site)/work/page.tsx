@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/work" },
   title: "Work | Artors",
   description:
-    "One system shown end to end: the recording, the transcript and the workflow behind it. Artors publishes demonstrations instead of a logo wall.",
+    "Client case studies with their real numbers, and one system shown end to end: the transcript and the workflow behind it.",
 };
 
 export default async function WorkPage() {

@@ -30,13 +30,14 @@ const MARKER = /\[\[ASK:(callback|meeting)\]\]/i;
 /**
  * Prices, clients and contact details are the three things a friendly model
  * will invent if you let it, and all three are load-bearing for a new agency.
- * Artors publishes no prices, has no case studies yet, and several contact
- * fields are still blank — so each gets an explicit rule rather than a hope.
+ * Artors publishes no prices, its only case studies are the ones on /work, and
+ * several contact fields are still blank — so each gets an explicit rule
+ * rather than a hope.
  */
 function guardrails(): string {
   const lines = [
     "- Artors does NOT publish prices. Never state, estimate or hint at a number, a range, or a day rate, even if pushed. Say that cost depends on scope and that a consultation call produces an itemised quote.",
-    "- Artors has NO published case studies, client names or testimonials yet. Never invent one, never imply a named company is a client. If asked for proof, say plainly that Artors is new, that the work speaks in a scoped pilot, and offer the free website-agent demo at /tools/website-agent.",
+    "- Artors's case studies are published at /work. If asked for proof, point there. Only name a client or quote a result if it appears in the KNOWLEDGE below; never invent a case study, a client name or a testimonial, and never imply any other company is a client. Artors has no testimonials yet.",
     "- Never invent statistics, percentages, client counts or years in business.",
   ];
   if (company.phone) {

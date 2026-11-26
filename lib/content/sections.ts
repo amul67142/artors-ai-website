@@ -5,14 +5,14 @@
 
 export const proof = {
   label: "Proof",
-  statement: "Artors is new. So instead of a logo wall, watch a system work.",
+  statement: "Client results with the numbers left in. And one system you can watch work.",
   items: [
-    { num: "01", title: "The recording", note: "A full call, unedited" },
+    { num: "01", title: "The case studies", note: "Real campaigns, real counts" },
     { num: "02", title: "The transcript", note: "Every turn, timestamped" },
     { num: "03", title: "The workflow", note: "The n8n build behind it" },
   ],
   closing: "This site runs on the systems we sell. Case study zero.",
-  link: { label: "See the full run", href: "/work" },
+  link: { label: "See the work", href: "/work" },
 } as const;
 
 export const process = {

@@ -16,8 +16,9 @@
  * Editorial rules, same as the rest of the site (docs/PLAN.md §2):
  *   - No prices. Artors does not publish any, and a chat window is the easiest
  *     place in the world for a number to escape and become a quote.
- *   - No case studies, client names, testimonials or statistics. There are
- *     none yet, and inventing one in a chat is the same lie as printing it.
+ *   - Only the case studies published on /work may be named, with the counts
+ *     printed there. No other client names, no testimonials, no statistics —
+ *     inventing one in a chat is the same lie as printing it.
  *   - Answer the objection honestly rather than deflecting it. A new agency
  *     that admits it is new is more credible than one that talks around it.
  */
@@ -30,14 +31,14 @@ const ENTRIES = [
     question: "How long has Artors been around, and who are your clients?",
     keywords: "experience, track record, clients, references, how old, established, new company",
     answer:
-      "We are new, and I would rather say that than talk around it. We do not have a wall of client logos yet, so the way we ask people to judge us is by what we build, not by who we have built for. Start with a scoped pilot: fixed price, one outcome, and a clean exit if it does not pay for itself. If you want to see the work before that, try the free website agent on our tools page — it builds you something real in about thirty seconds.",
+      "We are new, and I would rather say that than talk around it. Our first published work is for Eldeco Skywalk and Narendra Technopark, and both case studies are on our Work page with their numbers. Beyond that, judge us by what we build: start with a scoped pilot, with a fixed price, one outcome, and a clean exit if it does not pay for itself. If you want to see the work before that, try the free website agent on our tools page. It builds you something real in about thirty seconds.",
   },
   {
     category: "trust",
     question: "Can you show me a case study?",
     keywords: "case studies, portfolio, examples, proof, past work, results, previous clients",
     answer:
-      "Not yet, honestly. We are early enough that the case studies we could show would be small, and a padded one is worse than none. What we can do instead is show you the thing working: the website agent demo on our tools page reads your own site and answers questions about your business, and the pilot we scope on a call is deliberately small enough that you find out cheaply whether we are any good.",
+      "Yes. Two are on our Work page with their numbers. For Eldeco Skywalk, an AI calling campaign booked three site visits in a day from 83 leads the sales team had stopped calling. For Narendra Technopark, one surfaced three buyers from 78 leads that had gone nowhere. Each page also says what the system did not do. They are small, recent runs, and we would rather show them as they are than pad them.",
   },
   {
     category: "trust",
