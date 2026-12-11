@@ -106,7 +106,7 @@ for no gain. Stripping real content back to `[Artors to supply]` placeholders
 would be a straight downgrade — the page answers the questions a healthcare
 buyer asks, and an empty one answers none of them.
 
-`/security-and-data` now 301s to `/security` (`next.config.ts`), because the
+`/security-and-data` now 301s to `/security` (`next.config.mjs`), because the
 brief named that URL and it may appear in a proposal somewhere.
 
 ### 2.5 Case studies already have a home
@@ -138,7 +138,7 @@ page that exists.
 
 Hostinger's CDN honours Next's `s-maxage=31536000` on prerendered pages and has no
 purge-on-deploy hook. On 2026-08-27 this served a three-day-old homepage referencing
-deleted asset hashes and the site rendered unstyled. Fixed in `next.config.ts`
+deleted asset hashes and the site rendered unstyled. Fixed in `next.config.mjs`
 (HTML capped at 60s). **Relevant here:** `/sitemap.xml` and `/robots.txt` are
 subject to the same caching, and the cache must be cleared after each deploy.
 

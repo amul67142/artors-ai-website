@@ -1,6 +1,17 @@
-import type { NextConfig } from "next";
+/**
+ * Plain JavaScript on purpose, not next.config.ts.
+ *
+ * Hostinger's build host has glibc 2.28, and Next 16's native compiler needs
+ * 2.29. Next falls back to its WebAssembly compiler there, and that fallback
+ * cannot transpile a TypeScript config: both deploys of 26 Nov 2026 died on
+ * "Cannot find module ...next.config". A .mjs file needs no transpiling.
+ * The same host is why the build script is `next build --webpack`:
+ * Turbopack has no WebAssembly build.
+ */
 
-const nextConfig: NextConfig = {
+/** @type {import("next").NextConfig} */
+
+const nextConfig = {
   async redirects() {
     return [
       /**
