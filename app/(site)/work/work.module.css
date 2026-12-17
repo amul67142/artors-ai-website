@@ -1,226 +1,203 @@
-/* /work — the demonstration run: three artifacts on one index. */
+/* /work — recorded demonstration: workflow + chat transcript. */
 
-.runHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px 32px;
-  margin-bottom: 36px;
+/* Workflow card: full width above the transcript */
+.flowCard {
+  border-radius: 26px;
+  border: 1px solid var(--line-soft);
+  background: var(--tint);
+  padding: 28px;
+  margin-bottom: 18px;
 }
-
-.kicker {
-  margin: 0 0 10px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.runTitle {
-  margin: 0;
-  font-size: clamp(22px, 2.6vw, 34px);
+.flowTitle {
+  margin: 0 0 20px;
+  font-size: 22px;
   font-weight: 700;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
-}
-
-.summary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 20px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.summary li:last-child {
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
+.flowShot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 18px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+}
 
-/* ---------- artifacts ---------------------------------------------- */
-
-.artifact {
+/* Two-column: transcript left, side content right */
+.demo {
   display: grid;
-  grid-template-columns: 34px 1fr;
-  column-gap: 16px;
-  padding: 28px 4px 36px;
-  border-top: 1px solid var(--line);
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
 }
 
-.artNum {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-  padding-top: 6px;
+/* ---- chat card: transcript as a conversation ---- */
+.chatCard {
+  border-radius: 26px;
+  border: 1px solid var(--line-soft);
+  background: var(--tint);
+  padding: 0;
+  overflow: hidden;
 }
-
-.artTitle {
-  margin: 0 0 18px;
-  font-size: clamp(18px, 1.9vw, 26px);
+.chatHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
+  color: var(--ink);
+}
+.chatDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.chatLines {
+  list-style: none;
+  margin: 0;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.msgIn,
+.msgOut {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 86%;
+}
+.msgOut {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+.msgWho {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  padding-inline: 4px;
+}
+.msgBubble {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 18px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.msgIn .msgBubble {
+  background: #fff;
+  border: 1px solid var(--line-soft);
+  border-bottom-left-radius: 6px;
+}
+.msgOut .msgBubble {
+  background: var(--accent);
+  color: #fff;
+  border-bottom-right-radius: 6px;
+}
+.msgOut .msgWho {
+  color: var(--accent);
 }
 
-/* The recording slot: honest placeholder until the file exists. */
-.audioSlot {
+/* Action chips under the transcript */
+.chatActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 28px 24px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-soft);
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.chip::before {
+  content: "\2713";
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---- side column: recording + honesty ---- */
+.demoSide {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Audio card */
+.audioCard {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 18px;
-  border: 1px dashed var(--line);
-  border-radius: 12px;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--muted);
-  max-width: 60ch;
+  padding: 18px 28px;
+  border-radius: 26px;
+  border: 1px solid var(--line-soft);
+  background: var(--tint);
 }
 .audioDot {
   flex: none;
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  background: var(--accent);
+}
+.audioCard audio {
+  flex: 1;
+  min-width: 0;
 }
 
-/* ---------- transcript ---------------------------------------------- */
-
-.transcript {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  max-width: 62ch;
-}
-
-.line {
-  display: grid;
-  grid-template-columns: 44px 70px 1fr;
-  column-gap: 14px;
-  align-items: baseline;
-  padding: 9px 0;
-}
-
-.time {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.who {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.text {
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.lineAgent .who {
-  color: var(--accent);
-}
-.lineAgent .text {
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  margin-top: 22px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-  max-width: 62ch;
-}
-
-.action {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-.action::before {
-  content: "✓";
-  color: var(--accent);
-  margin-right: 8px;
-}
-
-.slotNote {
-  margin: 14px 0 0;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
+/* Honesty note — tinted card in the side column */
 .honesty {
-  margin: 8px 0 0;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-  font-size: 14px;
-  font-weight: 700;
-  max-width: 52ch;
-}
-
-/* ---------- case study zero ---------------------------------------- */
-
-.zero {
-  border-top: 1px solid var(--line);
-  padding-top: 36px;
-}
-
-.zeroTitle {
-  margin: 0 0 14px;
-  font-size: clamp(26px, 3.4vw, 46px);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
-}
-
-.zeroText {
-  margin: 0 0 28px;
+  margin: 0;
+  padding: 28px;
+  border-radius: 26px;
+  border: 1px solid var(--line-soft);
+  background: var(--tint);
   font-size: 15px;
   font-weight: 600;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--muted);
-  max-width: 52ch;
+}
+
+/* ---------- responsive ---------------------------------------------- */
+
+@media (max-width: 900px) {
+  .demo {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 520px) {
-  .line {
-    grid-template-columns: 44px 1fr;
+  .chatLines {
+    padding: 18px 18px;
   }
-  .who {
-    grid-column: 2;
+  .chatActions {
+    padding: 0 18px 18px;
   }
-  .text {
-    grid-column: 2;
+  .chatHeader {
+    padding: 14px 18px;
+  }
+  .flowCard {
+    padding: 22px 20px;
+  }
+  .honesty {
+    padding: 22px 20px;
   }
 }
 
-/* Workflow screenshot, rendered only when the asset exists. */
-.flowShot {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: 22px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
+@media (prefers-reduced-motion: reduce) {
+  .chip {
+    transition: none;
+  }
 }

@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageHero, Closing, kit } from "@/components/kit";
 import JsonLd from "@/components/seo/JsonLd";
 import ArticleBody from "@/components/content/ArticleBody";
 import FaqBlock from "@/components/content/FaqBlock";
-import Button from "@/components/ui/Button";
 import { articleSchema, faqSchema } from "@/lib/schema";
 import { trail } from "@/lib/seo/breadcrumbs";
 import { getInsight, getInsights, getTeam } from "@/lib/content/db";
 import { readingMinutes } from "@/lib/markdown";
-import s from "@/app/pages.module.css";
 import a from "./article.module.css";
 
 /**
@@ -56,7 +55,6 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
   const post = await getInsight(slug);
   if (!post) notFound();
 
-  // Author falls back to the founder, so a post never publishes anonymously.
   const team = await getTeam();
   const author =
     team.find((p) => p.name === post.authorName) ?? team.find((p) => p.isFounder) ?? null;
@@ -91,25 +89,14 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
         ]}
       />
 
-      <section className={s.head}>
-        <div className="shell">
-          <p className={`${s.label} enter`}>
-            <Link href="/insights" className={a.back}>
-              Insights
-            </Link>
-          </p>
-          <h1 className={`${a.title} enter`} style={{ "--i": 1 } as React.CSSProperties}>
-            {post.title}
-          </h1>
+      <PageHero
+        title={post.title}
+        sub={post.directAnswer ?? undefined}
+      />
 
-          {/* The direct-answer block: the passage AI search extracts. */}
-          {post.directAnswer && (
-            <p className={`${a.lede} enter`} style={{ "--i": 2 } as React.CSSProperties}>
-              {post.directAnswer}
-            </p>
-          )}
-
-          <p className={`${a.byline} enter`} style={{ "--i": 3 } as React.CSSProperties}>
+      <section className={kit.sec} style={{ paddingTop: 0 }}>
+        <div className={kit.wrap}>
+          <p className={a.byline}>
             {[
               authorName && `By ${authorName}`,
               published && `Published ${published}`,
@@ -119,12 +106,8 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
               .filter(Boolean)
               .join(" · ")}
           </p>
-        </div>
-      </section>
 
-      <section className={s.section} style={{ paddingTop: 0 }}>
-        <div className="shell">
-          <ArticleBody markdown={post.body}>
+          <ArticleBody markdown={post.body} noCounter>
             <FaqBlock items={post.faq} />
 
             {others.length > 0 && (
@@ -141,17 +124,15 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
                 </ul>
               </section>
             )}
-
-            <div className={a.cta}>
-              <p className={a.ctaText}>
-                Want this working on your numbers rather than in an article? We scope it on
-                one call.
-              </p>
-              <Button href="/contact" label="Book a Consultation Call" arrow />
-            </div>
           </ArticleBody>
         </div>
       </section>
+
+      <Closing
+        headline="Want this working on your numbers?"
+        sub="We scope it on one call."
+        cta={{ label: "Book a Consultation Call", href: "/contact" }}
+      />
     </main>
   );
 }

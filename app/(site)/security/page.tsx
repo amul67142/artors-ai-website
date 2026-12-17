@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Button from "@/components/ui/Button";
+import { PageHero, Reveal, Fade, kit } from "@/components/kit";
 import { security } from "@/lib/content/security";
 import { company } from "@/lib/content/company";
-import s from "@/app/pages.module.css";
+import sec from "./security.module.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/security" },
@@ -14,52 +15,39 @@ export const metadata: Metadata = {
 export default function SecurityPage() {
   return (
     <main id="main">
-      <section className={s.head}>
-        <div className="shell">
-          <p className={`${s.label} enter`}>{security.label}</p>
-          <h1 className={`${s.statement} enter`} style={{ "--i": 1 } as React.CSSProperties}>
-            {security.statement}
-          </h1>
-          <p className={`${s.intro} enter`} style={{ "--i": 2 } as React.CSSProperties}>
-            {security.intro}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title={security.statement}
+        sub={security.intro}
+      />
 
-      <section className={s.section} style={{ paddingTop: 0 }}>
-        <div className="shell">
-          <ol className={s.rows}>
+      <section className={kit.sec} style={{ paddingTop: 0 }}>
+        <div className={kit.wrap}>
+          <Reveal className={sec.commitments} stagger={0.08} distance={30} duration={0.8}>
             {security.sections.map((section, i) => (
-              <li
-                key={section.heading}
-                className={`${s.row} float-in`}
-                style={{ "--i": Math.min(i, 3) } as React.CSSProperties}
-              >
-                <span className={s.rowNum}>{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <h2 className={s.rowTitle}>{section.heading}</h2>
-                  {section.body.map((para) => (
-                    <p key={para.slice(0, 40)} className={s.rowText}>
-                      {para}
-                    </p>
-                  ))}
-                </div>
-              </li>
+              <div key={section.heading} className={sec.commitment}>
+                <span className={sec.commitNo}>0{i + 1}</span>
+                <h2 className={sec.commitTitle}>{section.heading}</h2>
+                {section.body.map((para) => (
+                  <p key={para.slice(0, 40)} className={sec.commitBody}>
+                    {para}
+                  </p>
+                ))}
+              </div>
             ))}
-          </ol>
+          </Reveal>
 
-          <div className="float-in" style={{ marginTop: 44 }}>
-            <p className={s.closing} style={{ marginTop: 0, marginBottom: 24 }}>
-              {security.closing}
-            </p>
-            <p className={s.note} style={{ marginTop: 0, marginBottom: 24 }}>
-              Security contact:{" "}
-              <a href={`mailto:${company.email}`} className={s.inlineLink}>
-                {company.email}
-              </a>
-            </p>
-            <Button href="/contact" label="Book a Consultation Call" arrow />
-          </div>
+          <Fade duration={0.9} delay={0.2}>
+            <div className={sec.closing}>
+              <p className={sec.closingText}>{security.closing}</p>
+              <p className={sec.closingContact}>
+                Security contact:{" "}
+                <a href={`mailto:${company.email}`} className={sec.inlineLink}>
+                  {company.email}
+                </a>
+              </p>
+              <Button href="/contact" label="Book a consultation call" arrow />
+            </div>
+          </Fade>
         </div>
       </section>
     </main>

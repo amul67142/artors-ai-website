@@ -1,0 +1,200 @@
+/* ============================================================
+   LIBRARY PAGES — industries, tools, glossary, insights.
+   Cards, grids and icons in the homepage grammar.
+   ============================================================ */
+
+/* ---------- card grids ------------------------------------------------ */
+
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+/* ---------- card ------------------------------------------------------- */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  border-radius: 26px;
+  background: var(--tint);
+  border: 1px solid var(--line-soft);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    transform 0.45s var(--ease-reveal),
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+a.card:hover {
+  transform: translateY(-4px);
+  background: #fff;
+  border-color: rgba(43, 92, 255, 0.4);
+}
+
+/* ---------- icon badge ------------------------------------------------- */
+
+.icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(43, 92, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--accent);
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- card type -------------------------------------------------- */
+
+.cardTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.cardText {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.cardMeta {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ---------- no-icon text card ------------------------------------------ */
+
+.textCard {
+  gap: 8px;
+}
+
+.textCard .cardTitle {
+  transition: color 0.25s ease;
+}
+
+a.textCard:hover .cardTitle {
+  color: var(--accent);
+}
+
+/* ---------- footer note ------------------------------------------------ */
+
+.note {
+  margin: 44px 0 0;
+  max-width: 56ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- chips row -------------------------------------------------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--tint);
+  border: 1px solid var(--line-soft);
+  border-radius: 100px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- pager ------------------------------------------------------ */
+
+.pager {
+  padding-bottom: 96px;
+}
+
+.pagerRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+}
+
+.pagerLink {
+  text-decoration: none;
+  color: inherit;
+  display: grid;
+  gap: 8px;
+}
+
+.pagerRight {
+  text-align: right;
+}
+
+.pagerDir {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.pagerTitle {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  transition: color 0.25s ease;
+}
+
+.pagerLink:hover .pagerTitle {
+  color: var(--accent);
+}
+
+/* ---------- responsive ------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .grid3 {
+    grid-template-columns: 1fr;
+  }
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .chip,
+  .pagerTitle,
+  .cardTitle {
+    transition: none;
+  }
+}

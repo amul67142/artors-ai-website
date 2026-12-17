@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHero, Closing, Reveal, kit } from "@/components/kit";
 import JsonLd from "@/components/seo/JsonLd";
-import Button from "@/components/ui/Button";
 import { trail } from "@/lib/seo/breadcrumbs";
 import { getGlossary } from "@/lib/content/db";
-import s from "@/app/pages.module.css";
+import lib from "@/components/library/library.module.css";
 import g from "./glossary.module.css";
 
 export const metadata: Metadata = {
@@ -29,48 +29,44 @@ export default async function GlossaryPage() {
     <main id="main">
       <JsonLd schema={trail({ name: "Glossary", path: "/glossary" })} />
 
-      <section className={s.head}>
-        <div className="shell">
-          <p className={`${s.label} enter`}>Glossary</p>
-          <h1 className={`${s.statement} enter`} style={{ "--i": 1 } as React.CSSProperties}>
-            The words, without the sales pitch.
-          </h1>
-          <p className={`${s.intro} enter`} style={{ "--i": 2 } as React.CSSProperties}>
-            Every term here comes up in real projects. Definitions are written for the person
-            paying for the system, not the person building it.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="The words, without the sales pitch."
+        sub="Every term here comes up in real projects. Definitions are written for the person paying for the system, not the person building it."
+      />
 
-      <section className={s.section} style={{ paddingTop: 0 }}>
-        <div className="shell">
+      <section className={kit.sec} style={{ paddingTop: 0 }}>
+        <div className={kit.wrap}>
           {terms.length === 0 ? (
-            <p className={s.note}>Nothing published yet.</p>
+            <p className={lib.note}>Nothing published yet.</p>
           ) : (
             [...groups.entries()].map(([letter, items]) => (
-              <div key={letter} className={`${g.group} float-in`}>
+              <div key={letter} className={g.group}>
                 <p className={g.letter} aria-hidden="true">
                   {letter}
                 </p>
-                <ul className={g.list}>
+                <Reveal className={g.list} stagger={0.06} distance={24} duration={0.7}>
                   {items.map((term) => (
-                    <li key={term.id} className={g.item}>
-                      <Link href={`/glossary/${term.slug}`} className={g.link}>
-                        <span className={g.term}>{term.term}</span>
-                        <span className={g.definition}>{term.definition}</span>
-                      </Link>
-                    </li>
+                    <Link
+                      key={term.id}
+                      href={`/glossary/${term.slug}`}
+                      className={`${lib.card} ${lib.textCard}`}
+                    >
+                      <h3 className={lib.cardTitle} style={{ fontSize: 18 }}>{term.term}</h3>
+                      <p className={lib.cardText} style={{ fontSize: 15 }}>{term.definition}</p>
+                    </Link>
                   ))}
-                </ul>
+                </Reveal>
               </div>
             ))
           )}
-
-          <div className="float-in" style={{ marginTop: 48 }}>
-            <Button href="/contact" label="Book a Consultation Call" arrow />
-          </div>
         </div>
       </section>
+
+      <Closing
+        headline="Wondering whether this applies to your business?"
+        sub="That is a thirty-minute call, not a research project."
+        cta={{ label: "Book a Consultation Call", href: "/contact" }}
+      />
     </main>
   );
 }

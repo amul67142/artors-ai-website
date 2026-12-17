@@ -1,71 +1,120 @@
-import Image from "next/image";
+"use client";
+
 import Link from "next/link";
-import { getCaseStudies } from "@/lib/content/db";
+import { ClientLogo, CountUp, Reveal, Fade } from "@/components/kit";
 import s from "./caseStudies.module.css";
+import { clientLabel } from "@/lib/content/clientLogo";
+
+type Mark = { name: string; logoUrl: string | null };
+type Metric = { label: string; value: string };
+type Study = {
+  id: number;
+  slug: string;
+  title: string;
+  clientName: string | null;
+  industry: string | null;
+  summary: string | null;
+  metrics: Metric[] | null;
+};
 
 /**
- * Published case studies on /work — managed in Admin → Case studies.
- *
- * docs/PLAN.md §2.1 designed /work so real case studies drop into the same URL
- * as the worked sample "without a redesign". This is that slot: while there
- * are none the section is absent and the worked sample carries the page alone;
- * the first published study makes it appear above the sample, and the sample
- * stays as supporting depth rather than being thrown away.
+ * Picks the first metric whose value is a plain number (the "hero" stat
+ * shown big with CountUp) and returns the rest as the compact row.
  */
+function splitMetrics(metrics: Metric[] | null): {
+  hero: { value: number; label: string } | null;
+  rest: Metric[];
+} {
+  if (!metrics || metrics.length === 0) return { hero: null, rest: [] };
+  const heroIdx = metrics.findIndex((m) => /^\d+$/.test(m.value.trim()));
+  if (heroIdx === -1) return { hero: null, rest: metrics };
+  return {
+    hero: { value: parseInt(metrics[heroIdx].value, 10), label: metrics[heroIdx].label },
+    rest: metrics.filter((_, i) => i !== heroIdx),
+  };
+}
 
-export default async function CaseStudies() {
-  const studies = await getCaseStudies();
+function Arrow() {
+  return (
+    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+      <path d="M3 11L11 3M11 3H4M11 3v7" />
+    </svg>
+  );
+}
+
+export default function CaseStudies({
+  studies,
+  marks,
+}: {
+  studies: Study[];
+  marks: Mark[];
+}) {
   if (studies.length === 0) return null;
 
+  const findLogo = (name: string | null) => {
+    if (!name) return null;
+    const wanted = name.trim().toLowerCase();
+    if (!wanted) return null;
+    const hit = marks.find((m) => {
+      if (!m.logoUrl) return false;
+      const have = m.name.trim().toLowerCase();
+      return have.length > 2 && (wanted.includes(have) || have.includes(wanted));
+    });
+    return hit?.logoUrl ?? null;
+  };
+
   return (
-    <section className={s.section} aria-labelledby="cases-heading">
-      <div className="shell">
-        <h2 id="cases-heading" className={`${s.sectionLabel} float-in`}>
-          Case studies
-        </h2>
+    <Reveal stagger={0.12} distance={44} duration={0.9} threshold={0.1}>
+      <div className={s.grid}>
+        {studies.map((study) => {
+          const clientName = clientLabel(study.clientName);
+          const logoUrl = findLogo(clientName);
+          const { hero, rest } = splitMetrics(study.metrics);
 
-        <ul className={s.list}>
-          {studies.map((study) => (
-            <li key={study.id} className={`${s.item} float-in`}>
-              <Link href={`/work/${study.slug}`} className={s.link}>
-                {study.coverUrl && (
-                  <span className={s.cover}>
-                    <Image
-                      src={study.coverUrl}
-                      alt=""
-                      fill
-                      sizes="(min-width: 810px) 380px, 100vw"
-                      className={s.coverImg}
-                      unoptimized
-                    />
-                  </span>
-                )}
-
-                <span className={s.body}>
-                  {(study.clientName || study.industry) && (
-                    <span className={s.meta}>
-                      {[study.clientName, study.industry].filter(Boolean).join(" · ")}
-                    </span>
-                  )}
-                  <span className={s.title}>{study.title}</span>
-                  {study.summary && <span className={s.summary}>{study.summary}</span>}
-
-                  {Array.isArray(study.metrics) && study.metrics.length > 0 && (
-                    <span className={s.metrics}>
-                      {study.metrics.map((m) => (
-                        <span key={m.label} className={s.metric}>
-                          <span className={s.metricValue}>{m.value}</span>
-                          <span className={s.metricLabel}>{m.label}</span>
-                        </span>
-                      ))}
-                    </span>
-                  )}
+          return (
+            <Link
+              key={study.id}
+              href={`/work/${study.slug}`}
+              className={s.card}
+              aria-label={`${clientName ?? study.title}: read the case study`}
+            >
+              <div className={s.cardTop}>
+                <span className={s.cardClient}>
+                  {logoUrl && <ClientLogo src={logoUrl} name={clientName!} align="left" />}
+                  <strong>{clientName ?? "Client"}</strong>
                 </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+                {study.industry && <span className={s.cardIndustry}>{study.industry}</span>}
+              </div>
+
+              <h3 className={s.cardTitle}>{study.title}</h3>
+
+              {study.summary && <p className={s.cardSummary}>{study.summary}</p>}
+
+              {hero && (
+                <div className={s.cardHero}>
+                  <CountUp to={hero.value} duration={1.4} className={s.heroNum} />
+                  <span className={s.heroLabel}>{hero.label}</span>
+                </div>
+              )}
+
+              {rest.length > 0 && (
+                <div className={s.cardMetrics}>
+                  {rest.map((m) => (
+                    <span key={m.label} className={s.cardMetric}>
+                      <span className={s.metricVal}>{m.value}</span>
+                      <span className={s.metricLbl}>{m.label}</span>
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <span className={s.cardArrow}>
+                Read the study <Arrow />
+              </span>
+            </Link>
+          );
+        })}
       </div>
-    </section>
+    </Reveal>
   );
 }

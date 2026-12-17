@@ -33,9 +33,8 @@
 }
 
 .byline {
-  margin: 24px 0 0;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  margin: 0 0 36px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--muted);
 }
@@ -48,10 +47,9 @@
 
 .relatedHeading {
   margin: 0 0 14px;
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  text-transform: uppercase;
   color: var(--ink);
 }
 

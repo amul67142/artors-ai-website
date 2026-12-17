@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageHero, Closing, kit } from "@/components/kit";
 import JsonLd from "@/components/seo/JsonLd";
 import ArticleBody from "@/components/content/ArticleBody";
 import FaqBlock from "@/components/content/FaqBlock";
-import Button from "@/components/ui/Button";
 import { faqSchema } from "@/lib/schema";
 import { trail } from "@/lib/seo/breadcrumbs";
 import { absoluteUrl } from "@/lib/seo/site";
 import { getGlossary, getGlossaryTerm } from "@/lib/content/db";
 import { pillars } from "@/lib/content/services";
-import s from "@/app/pages.module.css";
 import a from "@/app/(site)/insights/[slug]/article.module.css";
 
 /**
@@ -79,26 +78,13 @@ export default async function GlossaryTermPage({ params }: PageProps<"/glossary/
         ]}
       />
 
-      <section className={s.head}>
-        <div className="shell">
-          <p className={`${s.label} enter`}>
-            <Link href="/glossary" className={a.back}>
-              Glossary
-            </Link>
-          </p>
-          <h1 className={`${a.title} enter`} style={{ "--i": 1 } as React.CSSProperties}>
-            What is {term.term}?
-          </h1>
-          {/* The definition doubles as the direct-answer block — one sentence
-              that has to survive being quoted on its own. */}
-          <p className={`${a.lede} enter`} style={{ "--i": 2 } as React.CSSProperties}>
-            {term.definition}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title={`What is ${term.term}?`}
+        sub={term.definition}
+      />
 
-      <section className={s.section} style={{ paddingTop: 0 }}>
-        <div className="shell">
+      <section className={kit.sec} style={{ paddingTop: 0 }}>
+        <div className={kit.wrap}>
           <ArticleBody markdown={term.body}>
             <FaqBlock items={term.faq} />
 
@@ -123,17 +109,15 @@ export default async function GlossaryTermPage({ params }: PageProps<"/glossary/
                 </ul>
               </section>
             )}
-
-            <div className={a.cta}>
-              <p className={a.ctaText}>
-                Wondering whether this applies to your business? That is a thirty-minute
-                call, not a research project.
-              </p>
-              <Button href="/contact" label="Book a Consultation Call" arrow />
-            </div>
           </ArticleBody>
         </div>
       </section>
+
+      <Closing
+        headline="Wondering whether this applies to your business?"
+        sub="That is a thirty-minute call, not a research project."
+        cta={{ label: "Book a Consultation Call", href: "/contact" }}
+      />
     </main>
   );
 }

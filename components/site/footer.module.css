@@ -1,4 +1,6 @@
-/* Footer: quiet close. Sits on paper below the dark CTA band. */
+/* Footer: quiet close. Sits on paper below the dark CTA band.
+   Restyled to the new look: clean columns, 15px text, sentence case,
+   the big Artors wordmark, no uppercase labels. */
 
 .footer {
   padding-block: 56px 72px;
@@ -13,9 +15,6 @@
 
 /* ---------- the columns ------------------------------------------------ */
 
-/* The brand column is deliberately wider than the link columns: it carries a
-   sentence, they carry words. Equal columns would leave the pitch wrapping
-   awkwardly beside three short lists. */
 .grid {
   display: grid;
   gap: 40px 32px;
@@ -60,16 +59,13 @@
 
 .pitch {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.6;
   color: var(--muted);
   text-wrap: pretty;
 }
 
-/* The number gets display weight rather than list weight. On a site with no
-   case studies, a phone somebody actually answers is the strongest trust
-   signal available — burying it in a list wastes it. */
 .phone {
   font-size: 17px;
   font-weight: 700;
@@ -92,14 +88,14 @@
   min-width: 0;
 }
 
+/* Sentence case, 15px — no uppercase labels. */
 .colLabel {
   display: block;
   margin: 0 0 12px;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--muted);
+  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
 .list {
@@ -112,10 +108,10 @@
 }
 
 .link {
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: var(--ink);
+  color: var(--muted);
   text-decoration: none;
   transition: color var(--dur-btn) var(--ease-btn);
 }
@@ -131,9 +127,9 @@
   flex-direction: column;
   gap: 6px;
   font-style: normal;
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--muted);
 }
 
 /* ---------- bottom bar -------------------------------------------------- */
@@ -149,7 +145,7 @@
 
 .line {
   margin: 0;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--muted);
 }

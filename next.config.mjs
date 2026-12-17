@@ -59,6 +59,12 @@ const nextConfig = {
      * Matching on the path instead removes the guesswork: everything is
      * short-cached, then the genuinely immutable things opt back out below.
      */
+    // Production only. `next dev` reuses chunk URLs across edits, so any of
+    // these rules (the year-long one, and equally the stale-while-revalidate
+    // one) makes the browser show old JS and CSS after a change: stale styles
+    // and a hydration mismatch until a hard reload.
+    if (process.env.NODE_ENV !== "production") return [];
+
     return [
       {
         // Everything. 60s at the edge, 5 minutes of stale-while-revalidate.

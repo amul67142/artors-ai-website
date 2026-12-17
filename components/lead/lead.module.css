@@ -27,10 +27,9 @@
 }
 
 .label {
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  letter-spacing: -0.01em;
   color: var(--muted);
 }
 
@@ -38,7 +37,7 @@
   width: 100%;
   padding: 12px 14px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 14px;
   background: var(--paper);
   font: inherit;
   font-size: 15px;
@@ -137,7 +136,7 @@
   overflow-y: auto;
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 26px;
   padding: clamp(22px, 4vw, 36px);
   box-shadow: 0 30px 90px -30px rgba(10, 30, 80, 0.35);
   animation: panelIn 0.35s var(--ease-reveal);
@@ -164,10 +163,9 @@
 
 .kicker {
   margin: 0 0 10px;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: -0.01em;
   color: var(--accent);
 }
 
@@ -278,10 +276,9 @@
 
 .directLabel {
   margin: 0;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
+  letter-spacing: -0.01em;
   color: var(--muted);
 }
 

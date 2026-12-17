@@ -1,9 +1,10 @@
 import Image from "next/image";
 import { getTeam } from "@/lib/content/db";
-import s from "@/app/pages.module.css";
+import { Head, Reveal, kit } from "@/components/kit";
+import t from "./team.module.css";
 
 /**
- * "Who you'll work with" on /about — managed in Admin → Founders & team.
+ * "Who you'll work with" on /about — managed in Admin -> Founders & team.
  *
  * Point 3 of the trust layer in docs/PLAN.md §2: named humans with real
  * photos, because an anonymous agency in this category reads as a scam.
@@ -18,72 +19,79 @@ export default async function Team() {
   const people = await getTeam();
 
   return (
-    <section
-      className={s.section}
-      aria-labelledby="founder-heading"
-      style={{ paddingBottom: 72 }}
-    >
-      <div className="shell">
-        <h2 id="founder-heading" className={`${s.sectionLabel} float-in`}>
-          Who you&rsquo;ll work with
-        </h2>
+    <section className={kit.sec} aria-labelledby="founder-heading">
+      <div className={kit.wrap}>
+        <Head a="Who you'll work with" />
 
         {people.length === 0 ? (
-          <div className={`${s.founder} float-in`}>
-            <div className={s.portrait}>Founder photo</div>
-            <div>
-              <p className={s.founderName}>Founder</p>
-              <p className={s.founderRole}>Founder &middot; Artors</p>
-              <p className={s.founderText}>
-                The person who scopes your system on the first call is the person who designs it,
-                builds it and stays on it. No account managers, no junior handoffs, no ticket
-                queue between you and the work.
-              </p>
+          <Reveal distance={36} duration={0.9}>
+            <div className={t.card}>
+              <div className={t.portrait}>Founder photo</div>
+              <div className={t.info}>
+                <p className={t.name}>Founder</p>
+                <p className={t.role}>Founder · Artors</p>
+                <p className={t.bio}>
+                  The person who scopes your system on the first call is the person who designs it,
+                  builds it and stays on it. No account managers, no junior handoffs.
+                </p>
+              </div>
             </div>
-          </div>
+          </Reveal>
         ) : (
-          people.map((person, i) => (
-            <div
-              key={person.id}
-              className={`${s.founder} float-in`}
-              style={{ "--i": i } as React.CSSProperties}
-            >
-              <div className={s.portrait}>
-                {person.photoUrl ? (
-                  <Image
-                    src={person.photoUrl}
-                    alt={person.name}
-                    fill
-                    sizes="(min-width: 810px) 220px, 160px"
-                    className={s.portraitImg}
-                    unoptimized
-                  />
-                ) : (
-                  "Photo"
-                )}
+          <Reveal className={t.grid} stagger={0.12} distance={36} duration={0.9}>
+            {people.map((person) => (
+              <div key={person.id} className={t.card}>
+                <div className={t.portrait}>
+                  {person.photoUrl ? (
+                    <Image
+                      src={person.photoUrl}
+                      alt={person.name}
+                      fill
+                      sizes="(min-width: 810px) 220px, 160px"
+                      className={t.portraitImg}
+                      unoptimized
+                    />
+                  ) : (
+                    "Photo"
+                  )}
+                </div>
+                <div className={t.info}>
+                  <p className={t.name}>{person.name}</p>
+                  {person.role && (
+                    <p className={t.role}>
+                      {person.role}
+                      {person.isFounder && !/founder/i.test(person.role) ? " · Founder" : ""}
+                    </p>
+                  )}
+                  {person.bio && (() => {
+                  const sentences = person.bio.match(/[^.!?]+[.!?]+/g) ?? [person.bio];
+                  const lead = sentences.slice(0, 2).join("").trim();
+                  const rest = sentences.slice(2).join("").trim();
+                  if (!rest) return <p className={t.bio}>{person.bio}</p>;
+                  return (
+                    <>
+                      <p className={t.bio}>{lead}</p>
+                      <details className={t.more}>
+                        <summary className={t.moreTrigger}>Read more</summary>
+                        <p className={t.bio}>{rest}</p>
+                      </details>
+                    </>
+                  );
+                })()}
+                  {(person.linkedinUrl || person.email) && (
+                    <p className={t.links}>
+                      {person.linkedinUrl && (
+                        <a href={person.linkedinUrl} target="_blank" rel="noopener noreferrer">
+                          LinkedIn
+                        </a>
+                      )}
+                      {person.email && <a href={`mailto:${person.email}`}>{person.email}</a>}
+                    </p>
+                  )}
+                </div>
               </div>
-              <div>
-                <p className={s.founderName}>{person.name}</p>
-                {person.role && (
-                  <p className={s.founderRole}>
-                    {person.role}
-                    {person.isFounder && !/founder/i.test(person.role) ? " · Founder" : ""}
-                  </p>
-                )}
-                {person.bio && <p className={s.founderText}>{person.bio}</p>}
-                {(person.linkedinUrl || person.email) && (
-                  <p className={s.founderLinks}>
-                    {person.linkedinUrl && (
-                      <a href={person.linkedinUrl} target="_blank" rel="noopener noreferrer">
-                        LinkedIn
-                      </a>
-                    )}
-                    {person.email && <a href={`mailto:${person.email}`}>{person.email}</a>}
-                  </p>
-                )}
-              </div>
-            </div>
-          ))
+            ))}
+          </Reveal>
         )}
       </div>
     </section>

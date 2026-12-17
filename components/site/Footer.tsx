@@ -92,7 +92,7 @@ export default function Footer() {
 
           <LinkColumn label="Company" links={navItems} />
           <LinkColumn label="Talk to us" links={talkTo} />
-          <LinkColumn label="More" links={more} />
+          <LinkColumn label="Resources" links={more} />
         </div>
 
         {address && (

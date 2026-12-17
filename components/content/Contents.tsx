@@ -14,7 +14,14 @@ import c from "./contents.module.css";
  * whole width and a duplicate list of links would just be something to scroll
  * past. Smooth scrolling to an anchor is handled globally in globals.css.
  */
-export default function Contents({ headings }: { headings: Heading[] }) {
+export default function Contents({
+  headings,
+  noCounter,
+}: {
+  headings: Heading[];
+  /** Hide the "01" counter when the heading text is already numbered. */
+  noCounter?: boolean;
+}) {
   if (headings.length < 3) return null;
 
   return (
@@ -24,7 +31,9 @@ export default function Contents({ headings }: { headings: Heading[] }) {
         {headings.map((h, i) => (
           <li key={h.id} className={c.item}>
             <a href={`#${h.id}`} className={c.link}>
-              <span className={c.num}>{String(i + 1).padStart(2, "0")}</span>
+              {!noCounter && (
+                <span className={c.num}>{String(i + 1).padStart(2, "0")}</span>
+              )}
               <span className={c.text}>{h.text}</span>
             </a>
           </li>

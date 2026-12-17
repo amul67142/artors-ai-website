@@ -1,4 +1,4 @@
-/* Insights index — hairline rows, same grammar as the case-study list. */
+/* Insights index — kept for backward compat; the index now uses library cards. */
 
 .list {
   list-style: none;
@@ -19,8 +19,7 @@
 
 .meta {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--muted);
 }
@@ -28,7 +27,7 @@
 .title {
   display: block;
   margin-top: 8px;
-  max-width: 24ch;
+  max-width: 30ch;
   font-size: clamp(21px, 2.4vw, 30px);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -44,17 +43,10 @@
   display: block;
   margin-top: 10px;
   max-width: 62ch;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--muted);
-  text-wrap: pretty;
-}
-
-@media (min-width: 810px) {
-  .title {
-    max-width: 30ch;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

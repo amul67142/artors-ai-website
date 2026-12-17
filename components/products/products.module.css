@@ -1,0 +1,103 @@
+/* /products: picture and copy side by side, swapping sides row by row. */
+.section {
+  width: min(1240px, calc(100% - 48px));
+  margin-inline: auto;
+  padding: 8px 0 110px;
+  display: grid;
+  gap: 72px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 64px;
+  /* The sticky header must not cover the row after a jump to its anchor. */
+  scroll-margin-top: 100px;
+}
+.section > :nth-child(even) .panel {
+  order: 2;
+}
+.panel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 420px;
+  padding: 44px;
+  overflow: hidden;
+  border-radius: 26px;
+  background:
+    radial-gradient(60% 60% at 90% 0%, rgba(43, 92, 255, 0.32), transparent 70%),
+    var(--card);
+  color: #fff;
+}
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.copy h2 {
+  margin: 0;
+  font-size: clamp(30px, 3.4vw, 48px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+.copy p {
+  margin: 16px 0 0;
+  max-width: 440px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.copy ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 28px;
+  padding: 0;
+  list-style: none;
+}
+.copy li {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(43, 92, 255, 0.09);
+  color: var(--accent);
+  font-size: 15px;
+}
+.copy small {
+  margin-top: 16px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.trio {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 4px;
+}
+.clip {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .section {
+    gap: 56px;
+    padding-bottom: 76px;
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .section > :nth-child(even) .panel {
+    order: 0;
+  }
+  .panel {
+    height: 330px;
+    padding: 28px 20px;
+  }
+}

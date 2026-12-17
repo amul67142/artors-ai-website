@@ -10,7 +10,15 @@ import p from "./prose.module.css";
  * easing as every other section rather than through a second motion system —
  * and one trigger per section, not one per paragraph.
  */
-export default function Prose({ markdown }: { markdown: string | null | undefined }) {
+export default function Prose({
+  markdown,
+  noCounter,
+}: {
+  markdown: string | null | undefined;
+  /** Hide the auto-numbered h2 counter when the headings themselves are
+   *  already numbered (e.g. "1. What does..."). */
+  noCounter?: boolean;
+}) {
   const { html } = renderArticle(markdown);
   if (!html) return null;
 
@@ -18,5 +26,7 @@ export default function Prose({ markdown }: { markdown: string | null | undefine
     .replace(/<section data-block data-lead>/g, `<section class="${p.section} ${p.lead} float-in">`)
     .replace(/<section data-block>/g, `<section class="${p.section} float-in">`);
 
-  return <div className={p.prose} dangerouslySetInnerHTML={{ __html: withClasses }} />;
+  const cls = noCounter ? `${p.prose} ${p.noCounter}` : p.prose;
+
+  return <div className={cls} dangerouslySetInnerHTML={{ __html: withClasses }} />;
 }

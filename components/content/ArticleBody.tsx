@@ -13,21 +13,24 @@ import b from "./articleBody.module.css";
 export default function ArticleBody({
   markdown,
   children,
+  noCounter,
 }: {
   markdown: string | null | undefined;
   /** FAQ, related links, CTA — anything that follows the body in the column. */
   children?: React.ReactNode;
+  /** Hide h2 auto-counters when the headings are already numbered. */
+  noCounter?: boolean;
 }) {
   const { headings } = renderArticle(markdown);
 
   return (
     <div className={b.grid}>
       <div className={b.main}>
-        <Prose markdown={markdown} />
+        <Prose markdown={markdown} noCounter={noCounter} />
         {children}
       </div>
       <aside className={b.aside}>
-        <Contents headings={headings} />
+        <Contents headings={headings} noCounter={noCounter} />
       </aside>
     </div>
   );

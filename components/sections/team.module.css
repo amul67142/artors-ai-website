@@ -1,0 +1,142 @@
+/* Team cards — the people behind the work, shown as cards. */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  max-width: 700px;
+}
+
+@media (min-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: none;
+  }
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 28px;
+  align-items: start;
+  padding: 28px;
+  border-radius: 26px;
+  border: 1px solid var(--line-soft);
+  background: var(--tint);
+  transition:
+    transform 0.45s var(--ease-reveal),
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  background: #fff;
+  border-color: rgba(43, 92, 255, 0.4);
+}
+
+.portrait {
+  position: relative;
+  overflow: hidden;
+  width: 160px;
+  aspect-ratio: 4 / 5;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle, var(--line-soft) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--paper);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-align: center;
+}
+
+.portraitImg {
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.info {
+  min-width: 0;
+}
+
+.name {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.role {
+  margin: 0 0 14px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.bio {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.more {
+  margin: 10px 0 0;
+}
+
+.moreTrigger {
+  font-size: 15px;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;          /* remove default marker */
+}
+.moreTrigger::-webkit-details-marker {
+  display: none;
+}
+.moreTrigger:hover {
+  text-decoration: underline;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 14px 0 0;
+  font-size: 15px;
+}
+
+.links a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1px;
+  transition: color var(--dur-btn) var(--ease-btn);
+}
+
+.links a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .portrait {
+    width: 100%;
+    max-width: 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+  .card:hover {
+    transform: none;
+  }
+  .links a {
+    transition: none;
+  }
+}

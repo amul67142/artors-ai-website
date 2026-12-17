@@ -17,5 +17,8 @@
     "lib": "@/lib/admin",
     "hooks": "@/components/admin/hooks"
   },
-  "iconLibrary": "lucide"
+  "iconLibrary": "lucide",
+  "registries": {
+    "@react-bits": "https://reactbits.dev/r/{name}.json"
+  }
 }

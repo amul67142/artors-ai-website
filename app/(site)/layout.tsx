@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/seo/site";
 import { Inter } from "next/font/google";
 import "../globals.css";
-import Header from "@/components/site/Header";
-import GradualBlur from "@/components/fx/GradualBlur";
+import SiteHeader from "@/components/site/SiteHeader";
 import PageFx from "@/components/fx/PageFx";
 import Footer from "@/components/site/Footer";
 import LeadModal from "@/components/lead/LeadModal";
@@ -43,12 +42,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <Header />
+        <SiteHeader />
         {children}
         <Footer />
         <LeadModal />
         <Jessica />
-        <GradualBlur />
         <PageFx />
       </body>
     </html>

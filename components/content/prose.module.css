@@ -11,7 +11,7 @@
    ============================================================ */
 
 .prose {
-  --measure: 66ch;
+  --measure: 68ch;
   counter-reset: section;
 }
 
@@ -43,19 +43,21 @@
   text-wrap: balance;
 }
 
-/* Auto-numbered, in the mono face the rest of the site uses for indices.
-   Gives the page a spine to scan without adding any chrome. */
+/* Auto-numbered. Gives the page a spine to scan. */
 .prose h2::before {
   counter-increment: section;
   content: counter(section, decimal-leading-zero);
   display: block;
   margin-bottom: 12px;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
   color: var(--accent);
 }
+
+/* When headings themselves are already numbered (e.g. "1. What does…"),
+   the auto counter would double up. .noCounter suppresses it. */
+.prose.noCounter h2::before { display: none; }
 
 .prose h3 {
   margin: 32px 0 10px;
@@ -150,9 +152,9 @@
   position: absolute;
   left: 0;
   top: 0.1em;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--accent);
 }
 
@@ -176,7 +178,6 @@
 /* ---------- code ------------------------------------------------------ */
 
 .prose code {
-  font-family: var(--font-mono);
   font-size: 0.88em;
   background: var(--line-soft);
   padding: 2px 6px;
@@ -226,10 +227,9 @@
 }
 
 .prose th {
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  letter-spacing: -0.01em;
   color: var(--ink);
   border-bottom-color: var(--ink);
   white-space: nowrap;

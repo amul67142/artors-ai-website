@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
-import { Engagements } from "@/components/sections/Lower";
+import { PageHero, Head, FaqList, Closing, Reveal, Fade, kit } from "@/components/kit";
 import { pricing } from "@/lib/content/pricing";
+import { engagements, faq } from "@/lib/content/sections";
 import { pillars } from "@/lib/content/services";
-import s from "@/app/pages.module.css";
+import p from "./pricing.module.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/pricing" },
@@ -13,84 +14,109 @@ export const metadata: Metadata = {
     "Pilot first: one system, one outcome, a fixed price, a clean exit if it isn't paying. Scope and an itemised number come out of a thirty-minute consultation call.",
 };
 
+/** Short principle cards — the middle card's detail lives in the FAQ. */
+const PRINCIPLES = [
+  {
+    title: pricing.principles[0].title,
+    text: pricing.principles[0].text,
+  },
+  {
+    title: pricing.principles[1].title,
+    text: "One-off builds are priced differently from always-on agents that run after launch.",
+  },
+  {
+    title: pricing.principles[2].title,
+    text: pricing.principles[2].text,
+  },
+];
+
+/** Global FAQ with the pricing-specific question added at position 1. */
+const PRICING_FAQ: { q: string; a: string }[] = [
+  faq.items[0],                                               // How fast can we go live?
+  {
+    q: "Why does an always-on agent cost more than a one-off automation?",
+    a: pricing.principles[1].text,
+  },
+  ...faq.items.slice(1),                                      // rest of the global set
+];
+
 export default function PricingPage() {
   return (
     <main id="main">
-      <section className={s.head}>
-        <div className="shell">
-          <p className={`${s.label} enter`}>{pricing.label}</p>
-          <h1 className={`${s.statement} enter`} style={{ "--i": 1 } as React.CSSProperties}>
-            {pricing.statement}
-          </h1>
-          <p className={`${s.intro} enter`} style={{ "--i": 2 } as React.CSSProperties}>
-            {pricing.intro}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title={pricing.statement}
+        sub="Every engagement starts with a scoped pilot: one system, one outcome, a fixed price."
+      />
 
-      <section
-        className={s.section}
-        aria-labelledby="principles-heading"
-        style={{ paddingBottom: 64 }}
-      >
-        <div className="shell">
-          <h2 id="principles-heading" className={`${s.sectionLabel} float-in`}>
-            How we price
-          </h2>
-          <div className={s.cells}>
-            {pricing.principles.map((p, i) => (
-              <div
-                key={p.title}
-                className={`${s.cell} float-in`}
-                style={{ "--i": i } as React.CSSProperties}
-              >
-                <span className={s.cellNum}>{String(i + 1).padStart(2, "0")}</span>
-                <span className={s.cellTitle}>{p.title}</span>
-                <span className={s.cellText}>{p.text}</span>
+      {/* Principles */}
+      <section className={kit.sec} style={{ paddingTop: 0 }}>
+        <div className={kit.wrap}>
+          <Head a="How we price" />
+          <Reveal className={p.principles} stagger={0.1} distance={36} duration={0.9}>
+            {PRINCIPLES.map((pr, i) => (
+              <div key={pr.title} className={p.principle}>
+                <span className={p.principleNo}>0{i + 1}</span>
+                <h3 className={p.principleTitle}>{pr.title}</h3>
+                <p className={p.principleText}>{pr.text}</p>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      <section
-        className={s.section}
-        aria-labelledby="practices-heading"
-        style={{ paddingTop: 0, paddingBottom: 40 }}
-      >
-        <div className="shell">
-          <h2 id="practices-heading" className={`${s.sectionLabel} float-in`}>
-            {pricing.practicesLabel}
-          </h2>
-
-          <ul className={s.bands}>
-            {pricing.practices.map((practice, i) => {
-              const pillar = pillars.find((p) => p.href.endsWith(`/${practice.slug}`));
+      {/* Practices */}
+      <section className={kit.sec} style={{ paddingTop: 0 }}>
+        <div className={kit.wrap}>
+          <Head a={pricing.practicesLabel} />
+          <Reveal className={p.practices} stagger={0.06} distance={24} duration={0.7}>
+            {pricing.practices.map((practice) => {
+              const pillar = pillars.find((pl) => pl.href.endsWith(`/${practice.slug}`));
               if (!pillar) return null;
               return (
-                <li
-                  key={practice.slug}
-                  className="float-in"
-                  style={{ "--i": Math.min(i, 3) } as React.CSSProperties}
-                >
-                  <Link href={pillar.href} className={s.band}>
-                    <span className={s.bandTitle}>{pillar.title}</span>
-                    <span className={s.bandUnit}>{practice.note}</span>
-                  </Link>
-                </li>
+                <Link key={practice.slug} href={pillar.href} className={p.practice}>
+                  <span className={p.practiceTitle}>{pillar.title}</span>
+                  <span className={p.practiceNote}>{practice.note}</span>
+                </Link>
               );
             })}
-          </ul>
-
-          <p className={`${s.note} float-in`}>{pricing.practicesNote}</p>
-
-          <div className="float-in" style={{ marginTop: 32 }}>
-            <Button href={pricing.cta.href} label={pricing.cta.label} arrow />
-          </div>
+          </Reveal>
+          <Fade duration={0.9} delay={0.2}>
+            <div className={p.practicesCentre}>
+              <p className={p.practicesNote}>{pricing.practicesNote}</p>
+              <div style={{ marginTop: 28 }}>
+                <Button href={pricing.cta.href} label={pricing.cta.label} arrow />
+              </div>
+            </div>
+          </Fade>
         </div>
       </section>
 
-      <Engagements />
+      {/* Engagements */}
+      <section className={kit.sec} style={{ paddingTop: 0 }}>
+        <div className={kit.wrap}>
+          <Head a="How to engage" b="with us." />
+          <Reveal className={p.engagements} stagger={0.12} distance={36} duration={0.9}>
+            {engagements.options.map((opt, i) => (
+              <div key={opt.title} className={p.engagement}>
+                <span className={p.engTag}>{opt.tag}</span>
+                <h3 className={p.engTitle}>{opt.title}</h3>
+                <ul className={p.engPoints}>
+                  {opt.points.map((pt) => (
+                    <li key={pt} className={p.engPoint}>{pt}</li>
+                  ))}
+                </ul>
+                <div className={p.engCta}>
+                  <Button href={opt.cta.href} label={opt.cta.label} variant={i === 0 ? "primary" : "ghost"} arrow={i === 0} />
+                </div>
+              </div>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      <FaqList a="Questions about pricing," b="answered." items={PRICING_FAQ} />
+
+      <Closing />
     </main>
   );
 }

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHero, Closing, Reveal, kit } from "@/components/kit";
 import JsonLd from "@/components/seo/JsonLd";
-import Button from "@/components/ui/Button";
 import { trail } from "@/lib/seo/breadcrumbs";
 import { tools } from "@/lib/content/tools";
-import s from "@/app/pages.module.css";
-import t from "./tools.module.css";
+import lib from "@/components/library/library.module.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/tools" },
@@ -14,52 +13,73 @@ export const metadata: Metadata = {
     "Free calculators for Indian businesses: what unanswered calls cost you each month, and what a manual process costs you each year. No sign-up, nothing stored.",
 };
 
+/** Simple line icons for each tool type. */
+function ToolIcon({ component }: { component: string }) {
+  const icons: Record<string, React.ReactNode> = {
+    "missed-call": (
+      <>
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+        <line x1="1" y1="1" x2="23" y2="23" />
+      </>
+    ),
+    "automation-roi": (
+      <>
+        <rect x="4" y="4" width="16" height="16" rx="2" />
+        <line x1="8" y1="16" x2="8" y2="12" />
+        <line x1="12" y1="16" x2="12" y2="8" />
+        <line x1="16" y1="16" x2="16" y2="10" />
+      </>
+    ),
+    "website-agent": (
+      <>
+        <circle cx="12" cy="12" r="8" />
+        <path d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0" />
+      </>
+    ),
+  };
+
+  return (
+    <div className={lib.icon}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        {icons[component] ?? <circle cx="12" cy="12" r="6" />}
+      </svg>
+    </div>
+  );
+}
+
 export default function ToolsPage() {
   return (
     <main id="main">
       <JsonLd schema={trail({ name: "Tools", path: "/tools" })} />
 
-      <section className={s.head}>
-        <div className="shell">
-          <p className={`${s.label} enter`}>Tools</p>
-          <h1 className={`${s.statement} enter`} style={{ "--i": 1 } as React.CSSProperties}>
-            Put a number on it first.
-          </h1>
-          <p className={`${s.intro} enter`} style={{ "--i": 2 } as React.CSSProperties}>
-            Two calculators for the decisions that usually get made on instinct. No sign-up, no
-            email gate, nothing stored — the maths runs in your browser.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="Put a number on it first."
+        sub="Free calculators for the decisions that usually get made on instinct. No sign-up, nothing stored."
+      />
 
-      <section className={s.section} style={{ paddingTop: 0 }}>
-        <div className="shell">
-          <ul className={t.list}>
-            {tools.map((tool, i) => (
-              <li
+      <section className={kit.sec} style={{ paddingTop: 0 }}>
+        <div className={kit.wrap}>
+          <Reveal className={lib.grid3} stagger={0.1} distance={36} duration={0.9}>
+            {tools.map((tool) => (
+              <Link
                 key={tool.slug}
-                className={`${t.item} float-in`}
-                style={{ "--i": i } as React.CSSProperties}
+                href={`/tools/${tool.slug}`}
+                className={`${lib.card} ${lib.textCard}`}
               >
-                <Link href={`/tools/${tool.slug}`} className={t.link}>
-                  <span className={t.num}>{String(i + 1).padStart(2, "0")}</span>
-                  <span>
-                    <span className={t.title}>{tool.title}</span>
-                    <span className={t.desc}>{tool.metaDescription}</span>
-                  </span>
-                  <svg className={t.arrow} viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                    <path d="M3 11L11 3M11 3H4M11 3v7" />
-                  </svg>
-                </Link>
-              </li>
+                <ToolIcon component={tool.component} />
+                <h3 className={lib.cardTitle}>{tool.title}</h3>
+                <p className={lib.cardText}>{tool.metaDescription}</p>
+              </Link>
             ))}
-          </ul>
-
-          <div className="float-in" style={{ marginTop: 48 }}>
-            <Button href="/contact" label="Book a Consultation Call" arrow />
-          </div>
+          </Reveal>
         </div>
       </section>
+
+      <Closing
+        headline="Now you have the number."
+        sub="The useful question is what to do about it. That is one call."
+        cta={{ label: "Book a Consultation Call", href: "/contact" }}
+      />
     </main>
   );
 }

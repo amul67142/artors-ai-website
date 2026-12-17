@@ -1,0 +1,112 @@
+/* Contact page — form card + direct contact channels. */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: 5fr 6fr;
+    gap: 72px;
+  }
+}
+
+/* -- Left: direct contact -- */
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.infoTitle {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.channels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.channel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 24px;
+  border-radius: 20px;
+  border: 1px solid var(--line-soft);
+  background: var(--tint);
+  transition:
+    transform 0.45s var(--ease-reveal),
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+.channel:hover {
+  transform: translateY(-2px);
+  background: #fff;
+  border-color: rgba(43, 92, 255, 0.3);
+}
+
+.channelLabel {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.channelValue {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+a.channelValue {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1px;
+  transition: color var(--dur-btn) var(--ease-btn);
+  width: max-content;
+}
+a.channelValue:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .channels {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* -- Right: form card -- */
+
+.formWrap {
+  padding: 32px;
+  border-radius: 26px;
+  border: 1px solid var(--line-soft);
+  background: var(--tint);
+}
+
+.formKicker {
+  margin: 0 0 20px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .channel {
+    transition: none;
+  }
+  .channel:hover {
+    transform: none;
+  }
+  a.channelValue {
+    transition: none;
+  }
+}

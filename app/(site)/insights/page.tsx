@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHero, Closing, Reveal, kit } from "@/components/kit";
 import JsonLd from "@/components/seo/JsonLd";
-import Button from "@/components/ui/Button";
 import { trail } from "@/lib/seo/breadcrumbs";
 import { getInsights } from "@/lib/content/db";
 import { readingMinutes } from "@/lib/markdown";
-import s from "@/app/pages.module.css";
-import i from "./insights.module.css";
+import lib from "@/components/library/library.module.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/insights" },
@@ -31,46 +30,42 @@ export default async function InsightsPage() {
     <main id="main">
       <JsonLd schema={trail({ name: "Insights", path: "/insights" })} />
 
-      <section className={s.head}>
-        <div className="shell">
-          <p className={`${s.label} enter`}>Insights</p>
-          <h1 className={`${s.statement} enter`} style={{ "--i": 1 } as React.CSSProperties}>
-            What we have learned building this.
-          </h1>
-          <p className={`${s.intro} enter`} style={{ "--i": 2 } as React.CSSProperties}>
-            No trend pieces. What the terms actually mean, what these systems cost to run,
-            and how to tell a real use case from a demo.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="What we have learned building this."
+        sub="No trend pieces. What the terms actually mean, what these systems cost to run, and how to tell a real use case from a demo."
+      />
 
-      <section className={s.section} style={{ paddingTop: 0 }}>
-        <div className="shell">
+      <section className={kit.sec} style={{ paddingTop: 0 }}>
+        <div className={kit.wrap}>
           {posts.length === 0 ? (
-            <p className={s.note}>Nothing published yet.</p>
+            <p className={lib.note}>Nothing published yet.</p>
           ) : (
-            <ul className={i.list}>
+            <Reveal className={lib.grid2} stagger={0.1} distance={36} duration={0.9}>
               {posts.map((post) => (
-                <li key={post.id} className={`${i.item} float-in`}>
-                  <Link href={`/insights/${post.slug}`} className={i.link}>
-                    <span className={i.meta}>
-                      {[formatDate(post.publishedAt), `${readingMinutes(post.body)} min read`]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </span>
-                    <span className={i.title}>{post.title}</span>
-                    {post.excerpt && <span className={i.excerpt}>{post.excerpt}</span>}
-                  </Link>
-                </li>
+                <Link
+                  key={post.id}
+                  href={`/insights/${post.slug}`}
+                  className={`${lib.card} ${lib.textCard}`}
+                >
+                  <p className={lib.cardMeta}>
+                    {[formatDate(post.publishedAt), `${readingMinutes(post.body)} min read`]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                  <h3 className={lib.cardTitle}>{post.title}</h3>
+                  {post.excerpt && <p className={lib.cardText}>{post.excerpt}</p>}
+                </Link>
               ))}
-            </ul>
+            </Reveal>
           )}
-
-          <div className="float-in" style={{ marginTop: 48 }}>
-            <Button href="/contact" label="Book a Consultation Call" arrow />
-          </div>
         </div>
       </section>
+
+      <Closing
+        headline="Want this working on your numbers?"
+        sub="We scope it on one call."
+        cta={{ label: "Book a Consultation Call", href: "/contact" }}
+      />
     </main>
   );
 }

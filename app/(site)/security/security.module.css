@@ -1,0 +1,96 @@
+/* Security page — commitment cards at a comfortable reading width. */
+
+.commitments {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+.commitment {
+  padding: 28px 28px 32px;
+  border-radius: 26px;
+  border: 1px solid var(--line-soft);
+  background: var(--tint);
+  transition:
+    transform 0.45s var(--ease-reveal),
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+.commitment:hover {
+  transform: translateY(-4px);
+  background: #fff;
+  border-color: rgba(43, 92, 255, 0.4);
+}
+
+.commitNo {
+  font-size: 15px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.commitTitle {
+  margin: 12px 0 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.commitBody {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.commitBody + .commitBody {
+  margin-top: 10px;
+}
+
+.closing {
+  max-width: 1000px;
+  margin: 44px auto 0;
+  text-align: center;
+}
+
+.closingText {
+  margin: 0 auto 10px;
+  max-width: 60ch;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.closingContact {
+  margin: 0 auto 24px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.inlineLink {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  transition: color var(--dur-btn) var(--ease-btn);
+}
+.inlineLink:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .commitments {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .commitment {
+    transition: none;
+  }
+  .commitment:hover {
+    transform: none;
+  }
+  .inlineLink {
+    transition: none;
+  }
+}

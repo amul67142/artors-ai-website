@@ -282,6 +282,21 @@ export default function Jessica() {
     [messages, pathname, sending, sessionKey, captured],
   );
 
+  /**
+   * Other parts of a page can hand her a question: the ask box on the
+   * home-2 hero dispatches `artors:ask` with the text as detail. She opens
+   * and answers it as if it had been typed into her own field.
+   */
+  useEffect(() => {
+    const onAsk = (e: Event) => {
+      const question = (e as CustomEvent<string>).detail;
+      setOpen(true);
+      if (typeof question === "string" && question.trim()) void ask(question);
+    };
+    window.addEventListener("artors:ask", onAsk);
+    return () => window.removeEventListener("artors:ask", onAsk);
+  }, [ask]);
+
   // Config decides whether she exists at all, so wait for it rather than
   // flashing a launcher the admin has switched off.
   if (!cfg || !cfg.enabled) return null;

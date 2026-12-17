@@ -1,0 +1,70 @@
+/* Site header: sticky, translucent, three columns. */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 150px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px var(--gutter);
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+  /* PillNav keeps a hidden copy of its items to measure them; clipped here so
+     it cannot widen the page on a phone. */
+  overflow-x: clip;
+}
+.brand {
+  justify-self: start;
+  display: block;
+}
+.brand img {
+  display: block;
+  /* Fixed box (391:96 artwork). `width: auto` plus the reset's
+     `max-width: 100%` collapses to zero inside an auto grid column. */
+  width: 106px;
+  max-width: none;
+  height: 26px;
+}
+.navSlot {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+.contact {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+  text-decoration: none;
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease;
+}
+.contact:hover {
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 720px) {
+  .top {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .contact {
+    display: none;
+  }
+  .navSlot {
+    justify-content: flex-end;
+  }
+  .navSlot :global(.pill-nav) {
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+}

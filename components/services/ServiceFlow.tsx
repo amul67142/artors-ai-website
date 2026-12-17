@@ -1,4 +1,7 @@
+"use client";
+
 import type { FlowStep } from "@/lib/content/servicePages";
+import { useLive } from "@/components/kit";
 import s from "./serviceFlow.module.css";
 
 /**
@@ -58,9 +61,10 @@ export default function ServiceFlow({
   title: string;
   ariaLabel: string;
 }) {
+  const [ref, live] = useLive<HTMLElement>();
   const { widths, xs, ys, W } = layout(steps);
   return (
-    <figure className={s.wrap}>
+    <figure ref={ref} className={s.wrap} data-live={live || undefined}>
       <div className={s.glow} aria-hidden="true" />
       <div className={s.canvas}>
         <svg viewBox={`0 0 ${W} 216`} className={s.svg} role="img" aria-label={ariaLabel}>

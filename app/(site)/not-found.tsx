@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Button from "@/components/ui/Button";
+import { PageHero, Closing, Reveal, kit } from "@/components/kit";
 import { navItems } from "@/lib/content/nav";
-import s from "@/app/pages.module.css";
+import lib from "@/components/library/library.module.css";
 
 /**
  * 404 — SEO-AUDIT.md Phase 1.7.
@@ -24,46 +24,28 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main id="main">
-      <section className={s.head}>
-        <div className="shell">
-          <p className={`${s.label} enter`}>404</p>
-          <h1 className={`${s.statement} enter`} style={{ "--i": 1 } as React.CSSProperties}>
-            That page isn&rsquo;t here.
-          </h1>
-          <p className={`${s.intro} enter`} style={{ "--i": 2 } as React.CSSProperties}>
-            The link may be old, or the address may have a typo. Everything else is still
-            where it was.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="That page isn't here."
+        sub="The link may be old, or the address may have a typo. Everything else is still where it was."
+      />
 
-      <section className={s.section} style={{ paddingTop: 0 }}>
-        <div className="shell">
-          <h2 className={`${s.sectionLabel} float-in`}>Try one of these</h2>
-          <ul className={s.rows} style={{ marginTop: 20 }}>
-            {navItems.map((item, i) => (
-              <li
+      <section className={kit.sec} style={{ paddingTop: 0 }}>
+        <div className={kit.wrap}>
+          <Reveal className={lib.grid3} stagger={0.08} distance={28} duration={0.8}>
+            {navItems.map((item) => (
+              <Link
                 key={item.href}
-                className={`${s.row} float-in`}
-                style={{ "--i": Math.min(i, 3) } as React.CSSProperties}
+                href={item.href}
+                className={`${lib.card} ${lib.textCard}`}
               >
-                <span className={s.rowNum}>{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3 className={s.rowTitle}>
-                    <Link href={item.href} className={s.inlineLink}>
-                      {item.label}
-                    </Link>
-                  </h3>
-                </div>
-              </li>
+                <h3 className={lib.cardTitle}>{item.label}</h3>
+              </Link>
             ))}
-          </ul>
-
-          <div className="float-in" style={{ marginTop: 40 }}>
-            <Button href="/contact" label="Book a Consultation Call" arrow />
-          </div>
+          </Reveal>
         </div>
       </section>
+
+      <Closing />
     </main>
   );
 }

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Button from "@/components/ui/Button";
+import { PageHero, Head, Closing, Reveal, Fade } from "@/components/kit";
+import { kit } from "@/components/kit";
 import ServiceFlow from "@/components/services/ServiceFlow";
-import { work, workAssets } from "@/lib/content/work";
-import s from "@/app/pages.module.css";
-import w from "./work.module.css";
 import CaseStudies from "@/components/sections/CaseStudies";
+import { getCaseStudies, getClientMarks } from "@/lib/content/db";
+import { work, workAssets } from "@/lib/content/work";
+import w from "./work.module.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/work" },
@@ -15,93 +16,38 @@ export const metadata: Metadata = {
 };
 
 export default async function WorkPage() {
+  const [studies, marks] = await Promise.all([getCaseStudies(), getClientMarks()]);
   const { run } = work;
+
   return (
     <main id="main">
-      <section className={s.head}>
-        <div className="shell">
-          <p className={`${s.label} enter`}>{work.label}</p>
-          <h1 className={`${s.statement} enter`} style={{ "--i": 1 } as React.CSSProperties}>
-            {work.statement}
-          </h1>
-          <p className={`${s.intro} enter`} style={{ "--i": 2 } as React.CSSProperties}>
-            {work.intro}
-          </p>
+      <PageHero
+        title="Real campaigns."
+        tone="Real numbers."
+        sub="Each case study below is a real campaign with its real counts, including what the system did not do."
+      />
+
+      {/* ---- published case studies ---- */}
+      <section className={kit.sec}>
+        <div className={kit.wrap}>
+          <Head a="Case studies" />
+          <CaseStudies studies={studies} marks={marks} />
         </div>
       </section>
 
-      {/* ---- published case studies, when there are any ---- */}
-      <CaseStudies />
+      {/* ---- recorded demonstration ---- */}
+      <section className={kit.sec} aria-labelledby="run-heading">
+        <div className={kit.wrap}>
+          <Head
+            a="One call. Five steps."
+            b="Zero human minutes."
+            sub="A recorded demonstration of the calling agent, shown end to end."
+          />
 
-      {/* ---- the run ---- */}
-      <section className={s.section} aria-labelledby="run-heading" style={{ paddingBottom: 64 }}>
-        <div className="shell">
-          <div className={`${w.runHead} float-in`}>
-            <div>
-              <p className={w.kicker}>Demonstration · Recorded</p>
-              <h2 id="run-heading" className={w.runTitle}>
-                {run.title}
-              </h2>
-            </div>
-            <ul className={w.summary}>
-              {run.summary.map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
-          </div>
-
-          {/* 01 — recording */}
-          <div className={`${w.artifact} float-in`}>
-            <span className={w.artNum}>01</span>
-            <div>
-              <h3 className={w.artTitle}>The recording</h3>
-              {workAssets.recordingUrl ? (
-                <div className={w.audioSlot} role="group" aria-label="Call recording">
-                  <span className={w.audioDot} aria-hidden="true" />
-                  <audio controls preload="none" src={workAssets.recordingUrl}>
-                    Your browser cannot play audio. The full transcript is below.
-                  </audio>
-                </div>
-              ) : (
-                <p className={w.slotNote}>
-                  The transcript below is the call, word for word.
-                </p>
-              )}
-            </div>
-          </div>
-
-          {/* 02 — transcript */}
-          <div className={`${w.artifact} float-in`}>
-            <span className={w.artNum}>02</span>
-            <div>
-              <h3 className={w.artTitle}>The transcript</h3>
-              <ol className={w.transcript}>
-                {run.transcript.map((line) => (
-                  <li
-                    key={line.t}
-                    className={`${w.line} ${line.who === "Agent" ? w.lineAgent : ""}`}
-                  >
-                    <span className={w.time}>{line.t}</span>
-                    <span className={w.who}>{line.who}</span>
-                    <span className={w.text}>{line.text}</span>
-                  </li>
-                ))}
-              </ol>
-              <div className={w.actions}>
-                {run.actions.map((a) => (
-                  <span key={a} className={w.action}>
-                    {a}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* 03 — workflow */}
-          <div className={`${w.artifact} float-in`}>
-            <span className={w.artNum}>03</span>
-            <div>
-              <h3 className={w.artTitle}>The workflow</h3>
+          {/* Workflow card full width */}
+          <Fade duration={0.9} delay={0.2}>
+            <div className={w.flowCard}>
+              <h3 className={w.flowTitle}>The workflow behind the call</h3>
               <ServiceFlow
                 steps={run.flow}
                 title={run.flowTitle}
@@ -114,29 +60,67 @@ export default async function WorkPage() {
                   width={1600}
                   height={900}
                   className={w.flowShot}
-                  sizes="(min-width: 810px) 900px, 100vw"
+                  sizes="(min-width: 810px) 1100px, 100vw"
                   unoptimized
                 />
               )}
             </div>
-          </div>
+          </Fade>
 
-          <p className={`${w.honesty} float-in`}>{work.honesty}</p>
+          {/* Transcript + recording side by side */}
+          <div className={w.demo}>
+            <Reveal distance={40} duration={0.9}>
+              <div className={w.chatCard}>
+                <div className={w.chatHeader}>
+                  <span className={w.chatDot} aria-hidden="true" />
+                  <span>{run.title}</span>
+                </div>
+                <ol className={w.chatLines}>
+                  {run.transcript.map((line) => (
+                    <li
+                      key={line.t}
+                      className={
+                        line.who === "Agent" ? w.msgOut : w.msgIn
+                      }
+                    >
+                      <span className={w.msgWho}>{line.who}</span>
+                      <span className={w.msgBubble}>{line.text}</span>
+                    </li>
+                  ))}
+                </ol>
+                <div className={w.chatActions}>
+                  {run.actions.map((a) => (
+                    <span key={a} className={w.chip}>
+                      {a}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+
+            {/* Side column: recording + honesty note */}
+            <div className={w.demoSide}>
+              {workAssets.recordingUrl && (
+                <Fade duration={0.9} delay={0.35}>
+                  <div className={w.audioCard} role="group" aria-label="Call recording">
+                    <span className={w.audioDot} aria-hidden="true" />
+                    <audio controls preload="none" src={workAssets.recordingUrl}>
+                      Your browser cannot play audio.
+                    </audio>
+                  </div>
+                </Fade>
+              )}
+              <p className={w.honesty}>{work.honesty}</p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ---- case study zero ---- */}
-      <section className={s.section} aria-labelledby="zero-heading" style={{ paddingTop: 0 }}>
-        <div className="shell">
-          <div className={`${w.zero} float-in`}>
-            <h2 id="zero-heading" className={w.zeroTitle}>
-              Case study zero.
-            </h2>
-            <p className={w.zeroText}>{work.siteLine}</p>
-            <Button href="/contact" label="Book a Free Strategy Call" arrow />
-          </div>
-        </div>
-      </section>
+      <Closing
+        headline="Want the same result measured on your numbers?"
+        sub="We scope it on one call."
+        cta={{ label: "Book a free strategy call", href: "/contact" }}
+      />
     </main>
   );
 }

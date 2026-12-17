@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Button from "@/components/ui/Button";
+import { PageHero, Closing, Reveal, kit } from "@/components/kit";
 import { industries } from "@/lib/content/industries";
-import s from "@/app/pages.module.css";
+import lib from "@/components/library/library.module.css";
+import IndustryIcon from "@/components/library/IndustryIcon";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/industries" },
@@ -14,45 +15,40 @@ export const metadata: Metadata = {
 export default function IndustriesIndex() {
   return (
     <main id="main">
-      <section className={s.head}>
-        <div className="shell">
-          <p className={`${s.label} enter`}>Industries</p>
-          <h1 className={`${s.statement} enter`} style={{ "--i": 1 } as React.CSSProperties}>
-            Built for any business with work that shouldn't need a human.
-          </h1>
-          <p className={`${s.intro} enter`} style={{ "--i": 2 } as React.CSSProperties}>
-            The systems are industry-agnostic. What changes is the workflow, the vocabulary and
-            the regulations. Here is what the work looks like in sectors we know well.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="Built for any business"
+        tone="with work that shouldn't need a human."
+        sub="The systems are industry-agnostic. What changes is the workflow, the vocabulary and the regulations."
+      />
 
-      <section className={s.section} aria-label="Sectors">
-        <div className="shell">
-          <div className={s.cells}>
-            {industries.map((ind, i) => (
+      <section className={kit.sec}>
+        <div className={kit.wrap}>
+          <Reveal className={lib.grid3} stagger={0.1} distance={36} duration={0.9}>
+            {industries.map((ind) => (
               <Link
                 key={ind.slug}
                 href={`/industries/${ind.slug}`}
-                className={`${s.cell} float-in`}
-                style={{ "--i": i % 3 } as React.CSSProperties}
+                className={lib.card}
               >
-                <span className={s.cellNum}>{String(i + 1).padStart(2, "0")}</span>
-                <span className={s.cellTitle}>{ind.name}</span>
-                <span className={s.cellText}>{ind.rows[0].title}</span>
+                <IndustryIcon slug={ind.slug} />
+                <h3 className={lib.cardTitle}>{ind.name}</h3>
+                <p className={lib.cardText}>{ind.rows[0].title}</p>
               </Link>
             ))}
-          </div>
+          </Reveal>
 
-          <p className={`${s.closing} float-in`}>
-            Don&apos;t see your industry? That&apos;s not a problem. We start every engagement by
-            mapping your actual workflow, not by reaching for a template.
+          <p className={lib.note}>
+            Don&apos;t see your industry? We start every engagement by mapping your
+            actual workflow, not by reaching for a template.
           </p>
-          <div className="float-in" style={{ marginTop: 28 }}>
-            <Button href="/contact" label="Book a Free Strategy Call" arrow />
-          </div>
         </div>
       </section>
+
+      <Closing
+        headline="Let's map it to your business."
+        sub="One call. We show you exactly what the systems do in your sector."
+        cta={{ label: "Book a Strategy Call", href: "/contact" }}
+      />
     </main>
   );
 }

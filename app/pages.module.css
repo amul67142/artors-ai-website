@@ -399,3 +399,159 @@ a.band:hover .bandTitle {
 .inlineLink:hover {
   color: var(--accent);
 }
+
+/* ============================================================
+   V2 SKIN  —  2026-12. Brings every page that uses this file in line with
+   the homepage: centred hero on the soft wash, sentence case, the 15/16/18
+   text scale, and rounded tinted cards in place of ruled rows. Later rules
+   win, so this block restyles the classes above without touching the pages.
+   New pages should build from components/kit instead.
+   ============================================================ */
+.head {
+  position: relative;
+  isolation: isolate;
+  padding-top: 84px;
+  padding-bottom: 96px;
+  text-align: center;
+  background:
+    radial-gradient(46% 62% at 100% 0%, rgba(43, 92, 255, 0.16), transparent 70%),
+    radial-gradient(36% 56% at 0% 86%, rgba(91, 224, 220, 0.2), transparent 70%),
+    #fff;
+}
+.head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(10, 10, 10, 0.09) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 40%, transparent 40%, #000 100%);
+  mask-image: radial-gradient(70% 60% at 50% 40%, transparent 40%, #000 100%);
+}
+.head::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 160px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff 78%);
+}
+/* No badge above a headline. The label stays in the markup for structure. */
+.label {
+  display: none;
+}
+.statement {
+  margin: 0 auto 22px;
+  max-width: 18ch;
+  font-size: clamp(32px, 4.7vw, 68px);
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+.intro {
+  margin-inline: auto;
+  max-width: 640px;
+  font-size: 18px;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.section {
+  padding-block: 24px 110px;
+}
+.sectionLabel {
+  margin: 0 0 36px;
+  font-size: clamp(26px, 3vw, 40px);
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  text-transform: none;
+}
+.cells,
+.rows,
+.bands {
+  display: grid;
+  gap: 18px;
+  border-top: 0;
+}
+.cell,
+.row,
+.band {
+  border: 1px solid var(--line-soft);
+  border-radius: 26px;
+  background: var(--tint);
+  padding: 28px 28px 30px;
+  transition:
+    transform 0.45s var(--ease-reveal),
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+a.cell:hover,
+a.band:hover,
+.row:hover {
+  transform: translateY(-4px);
+  background: #fff;
+  border-color: rgba(43, 92, 255, 0.4);
+}
+a.cell:hover .cellTitle {
+  transform: none;
+}
+.cellNum,
+.rowNum {
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.cellTitle,
+.rowTitle {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  text-transform: none;
+}
+.cellText,
+.rowText,
+.founderText {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.bandTitle,
+.pagerTitle {
+  font-size: 18px;
+}
+.bandUnit,
+.note,
+.closing,
+.founderLinks {
+  font-size: 15px;
+}
+.pill {
+  padding: 10px 16px;
+  background: var(--tint);
+  border-color: var(--line-soft);
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+.founder {
+  border-top: 0;
+  padding-top: 0;
+}
+.portrait {
+  border-radius: 26px;
+}
+.founderRole,
+.pagerDir {
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+@media (min-width: 760px) {
+  .rows {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 810px) {
+  .head {
+    padding-top: 96px;
+  }
+}

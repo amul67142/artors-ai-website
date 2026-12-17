@@ -9,6 +9,7 @@ export type NavItem = {
 
 export const navItems = [
   { label: "Services", href: "/services" },
+  { label: "Products", href: "/products" },
   { label: "Industries", href: "/industries" },
   { label: "Work", href: "/work" },
   { label: "Pricing", href: "/pricing" },

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Button from "@/components/ui/Button";
+import { PageHero, Closing, Reveal, Fade, kit } from "@/components/kit";
 import ServiceFlow from "@/components/services/ServiceFlow";
 import LeadForm from "@/components/lead/LeadForm";
 import { getServicePage, serviceSlugs, adjacent } from "@/lib/content/servicePages";
@@ -56,106 +57,92 @@ export default async function ServicePage({
           ),
         ]}
       />
-      {/* ---- head ---- */}
-      <section className={s.head}>
-        <div className="shell">
-          <p className={`${s.kicker} enter`}>
-            <Link href="/services" className={s.kickerLink}>
-              Services
-            </Link>
-            <span className={s.kickerNum}>{pillar.index} / 07</span>
-          </p>
-          <h1 className={`${s.title} enter`} style={{ "--i": 1 } as React.CSSProperties}>
-            {pillar.title}
-          </h1>
-          <p className={`${s.blurb} enter`} style={{ "--i": 2 } as React.CSSProperties}>
-            {pillar.blurb}
-          </p>
-          <div className={`${s.ctas} enter`} style={{ "--i": 3 } as React.CSSProperties}>
-            <Button href="/contact" label="Book a Free Strategy Call" arrow />
-          </div>
+
+      {/* ---- hero ---- */}
+      <PageHero title={pillar.title} sub={pillar.blurb}>
+        <Button href="/contact" label="Book a free strategy call" arrow />
+      </PageHero>
+
+      {/* ---- result statement ---- */}
+      <section className={s.resultSec}>
+        <div className={kit.wrap}>
+          <Fade duration={0.9} delay={0.2}>
+            <p className={s.resultText}>
+              <span className={s.resultAccent}>{pillar.result}</span>.
+            </p>
+          </Fade>
+          <Fade duration={0.9} delay={0.35}>
+            <div className={s.delivers}>
+              {pillar.items.map((item) => (
+                <span key={item} className={s.chip}>{item}</span>
+              ))}
+            </div>
+          </Fade>
         </div>
       </section>
 
-      {/* ---- the flow ---- */}
-      <section className={s.flow} aria-label="How it runs">
-        <div className="shell">
-          <div className="float-in">
+      {/* ---- what is included ---- */}
+      <section className={s.includesSec}>
+        <div className={kit.wrap}>
+          <Reveal className={s.cards} stagger={0.12} distance={36} duration={0.9}>
+            {page.benefits.map((b, i) => (
+              <div key={b.title} className={s.card}>
+                <span className={s.cardNum}>0{i + 1}</span>
+                <h3 className={s.cardTitle}>{b.title}</h3>
+                <p className={s.cardText}>{b.text}</p>
+              </div>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ---- workflow diagram ---- */}
+      <section className={s.flowSec}>
+        <div className={kit.wrap}>
+          <Fade duration={0.9}>
             <ServiceFlow
               steps={page.flow}
               title={page.flowTitle}
               ariaLabel={`${pillar.title}: ${page.flow.map((f) => f.label).join(", ")}.`}
             />
-          </div>
-        </div>
-      </section>
-
-      {/* ---- benefits ---- */}
-      <section className={s.benefits} aria-labelledby="benefits-heading">
-        <div className="shell">
-          <h2 id="benefits-heading" className={`${s.sectionLabel} float-in`}>
-            What it does for your business
-          </h2>
-          <div className={s.benefitGrid}>
-            {page.benefits.map((b, i) => (
-              <div
-                key={b.title}
-                className={`${s.benefitCell} float-in`}
-                style={{ "--i": i } as React.CSSProperties}
-              >
-                <span className={s.benefitNum}>{String(i + 1).padStart(2, "0")}</span>
-                <h3 className={s.benefitTitle}>{b.title}</h3>
-                <p className={s.benefitText}>{b.text}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className={`${s.deliverables} float-in`}>
-            <p className={s.delLabel}>In the box</p>
-            <div className={s.delItems}>
-              {pillar.items.map((item) => (
-                <span key={item} className={s.delItem}>
-                  {item}
-                </span>
-              ))}
-            </div>
-            <p className={s.result}>{pillar.result}.</p>
-          </div>
+          </Fade>
         </div>
       </section>
 
       {/* ---- lead form ---- */}
       <section className={l.embed} aria-labelledby="lead-heading">
         <div className={`shell ${l.embedGrid}`}>
-          <div className="float-in">
-            <p className={l.kicker}>Free strategy call</p>
+          <div>
             <h2 id="lead-heading" className={l.embedTitle}>
               Scope this for your business.
             </h2>
             <p className={l.embedText}>
-              Tell us what you run and what you want moved. We reply within a
-              day with a clear, itemised next step.
+              Tell us what you need. We reply within a day.
             </p>
           </div>
-          <div className="float-in">
+          <div>
             <LeadForm presetService={pillar.title} />
           </div>
         </div>
       </section>
 
-      {/* ---- prev / next ---- */}
+      {/* ---- neighbouring services ---- */}
       <nav className={s.pager} aria-label="More services">
-        <div className={`shell ${s.pagerRow}`}>
-          <Link href={prev.href} className={s.pagerLink}>
-            <span className={s.pagerDir}>← Previous</span>
-            <span className={s.pagerTitle}>{prev.title}</span>
-          </Link>
-          <Link href={next.href} className={`${s.pagerLink} ${s.pagerRight}`}>
-            <span className={s.pagerDir}>Next →</span>
-            <span className={s.pagerTitle}>{next.title}</span>
-          </Link>
+        <div className={kit.wrap}>
+          <Reveal className={s.pagerRow} stagger={0.1} distance={28} duration={0.8}>
+            <Link href={prev.href} className={s.pagerCard}>
+              <span className={s.pagerDir}>Previous</span>
+              <span className={s.pagerTitle}>{prev.title}</span>
+            </Link>
+            <Link href={next.href} className={`${s.pagerCard} ${s.pagerRight}`}>
+              <span className={s.pagerDir}>Next</span>
+              <span className={s.pagerTitle}>{next.title}</span>
+            </Link>
+          </Reveal>
         </div>
       </nav>
+
+      <Closing />
     </main>
   );
 }

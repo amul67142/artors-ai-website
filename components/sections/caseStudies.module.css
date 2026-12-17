@@ -1,138 +1,192 @@
 /* ============================================================
-   CASE STUDIES  —  hairline rows on /work. Same grammar as the
-   proof and engagement grids: rules for structure, no cards.
+   CASE STUDIES  —  large tinted cards, two per row on /work.
+   Kit grammar: 26px radius, tint bg, line-soft border, hover lift.
    ============================================================ */
 
-.section {
-  padding-block: 96px 24px;
-}
-
-.sectionLabel {
-  margin: 0 0 8px;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
-.list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.item {
-  border-top: 1px solid var(--line);
-}
-
-.link {
+.grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-  align-items: start;
-  padding: 28px 0 32px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 34px 36px 36px;
+  border-radius: 26px;
+  border: 1px solid var(--line-soft);
+  background: var(--tint);
   text-decoration: none;
   color: inherit;
+  transition:
+    transform 0.45s var(--ease-reveal),
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  background: #fff;
+  border-color: rgba(43, 92, 255, 0.4);
 }
 
-.cover {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--paper);
+/* Top row: logo + client name on the left, industry on the right. */
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
 }
-
-.coverImg {
-  object-fit: cover;
+.cardClient {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
 }
-
-.body {
-  display: block;
-}
-
-.meta {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.title {
-  display: block;
-  margin-top: 8px;
-  font-size: clamp(20px, 2.2vw, 28px);
+.cardClient strong {
+  font-size: 18px;
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.16;
+  letter-spacing: -0.01em;
   color: var(--ink);
-  transition: color var(--dur-btn) var(--ease-btn);
+}
+.cardIndustry {
+  font-size: 15px;
+  color: var(--muted);
+  text-align: right;
+  min-width: 0;
 }
 
-.link:hover .title {
+/* Title */
+.cardTitle {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  color: var(--ink);
+  transition: color 0.3s ease;
+}
+.card:hover .cardTitle {
   color: var(--accent);
 }
 
-.summary {
-  display: block;
-  margin-top: 10px;
-  max-width: 62ch;
-  font-size: 15px;
-  font-weight: 600;
+/* Summary (one or two lines max on the card) */
+.cardSummary {
+  margin: 0 0 24px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--muted);
-  text-wrap: pretty;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.metrics {
+/* Hero metric: one big number */
+.cardHero {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.heroNum {
+  font-size: clamp(64px, 7vw, 96px);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.heroLabel {
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--muted);
+  padding-bottom: 0.15em;
+  max-width: 180px;
+}
+
+/* Remaining metrics: compact row */
+.cardMetrics {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 36px;
-  margin-top: 20px;
+  gap: 8px 28px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-soft);
 }
-
-.metric {
-  display: block;
+.cardMetric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
-
-.metricValue {
-  display: block;
-  font-size: 20px;
+.metricVal {
+  font-size: 18px;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
-
-.metricLabel {
-  display: block;
-  margin-top: 2px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+.metricLbl {
+  font-size: 15px;
   color: var(--muted);
+}
+
+/* Arrow affordance */
+.cardArrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.cardArrow svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.3s var(--ease-reveal);
+}
+.card:hover .cardArrow svg {
+  transform: translate(3px, -3px);
 }
 
 /* ---------- responsive ---------------------------------------------- */
 
-@media (min-width: 810px) {
-  .section {
-    padding-block: 112px 24px;
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
   }
-  .link {
-    grid-template-columns: 340px 1fr;
-    gap: 40px;
+}
+
+@media (max-width: 520px) {
+  .card {
+    padding: 24px 22px 28px;
+  }
+  .heroNum {
+    font-size: 56px;
+  }
+  .cardTop {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .cardIndustry {
+    text-align: left;
+  }
+  .cardMetrics {
+    gap: 12px 20px;
   }
 }
 
 /* ---------- reduced motion ------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
-  .title {
+  .card {
+    transition: none;
+  }
+  .cardTitle {
+    transition: none;
+  }
+  .cardArrow svg {
     transition: none;
   }
 }
